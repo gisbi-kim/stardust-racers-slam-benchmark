@@ -1,0 +1,11 @@
+# Exclude downloaded videos and local Python caches
+videos/
+*.mp4
+*.webm
+*.mov
+__pycache__/
+*.pyc
+gt/osm_raw_bbox.json
+gt/_*.png
+gt/_*.jpg
+viewer/
