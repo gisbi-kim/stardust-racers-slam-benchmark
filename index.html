@@ -15,6 +15,7 @@
     --photon: #ffd22d;
     --pulsar: #5ee378;
     --accent: #4fa8ff;
+    --cyan: #2de2e6;
     --danger: #ff5c6c;
     --ok: #38d996;
   }
@@ -33,7 +34,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 9px 16px;
+    padding: 8px 16px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
@@ -45,11 +46,11 @@
     box-shadow: 0 0 10px rgba(255, 210, 45, 0.55);
   }
   h1 { font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px; }
-  .sub { font-size: 10.8px; color: var(--muted); margin-top: 2px; }
+  .sub { font-size: 10.6px; color: var(--muted); margin-top: 2px; }
   .header-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .pill {
-    font-size: 10.8px;
-    padding: 3.5px 8.5px;
+    font-size: 10.6px;
+    padding: 3px 8px;
     border-radius: 999px;
     background: var(--panel-2);
     border: 1px solid var(--border);
@@ -58,8 +59,8 @@
   }
   .pill b { color: #fff; font-weight: 600; }
   .ext-link {
-    font-size: 11px;
-    padding: 4px 9px;
+    font-size: 10.8px;
+    padding: 3.5px 8.5px;
     border-radius: 6px;
     text-decoration: none;
     color: #dceaff;
@@ -79,9 +80,10 @@
   .workspace {
     flex: 1;
     min-height: 0;
+    min-width: 0;
     display: grid;
-    grid-template-columns: 1.38fr 1fr;
-    grid-template-rows: 1fr 252px;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.05fr);
+    grid-template-rows: minmax(0, 1fr) 246px;
     gap: 10px;
     padding: 10px;
   }
@@ -92,19 +94,20 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
+    min-width: 0;
     overflow: hidden;
   }
   .card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 7px 11px;
+    gap: 6px;
+    padding: 6.5px 11px;
     border-bottom: 1px solid var(--border);
     background: rgba(255,255,255,0.015);
     flex-shrink: 0;
   }
-  .card-title { font-size: 12.2px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+  .card-title { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
   .controls { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
   button, select {
@@ -112,13 +115,13 @@
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 4px 8px;
-    font-size: 11.2px;
+    padding: 3.5px 8px;
+    font-size: 11px;
     cursor: pointer;
     transition: border-color .15s, background .15s;
   }
   button:hover, select:hover { border-color: #4a5578; background: #23283a; }
-  button.active { border-color: var(--accent); background: rgba(79,168,255,0.16); color: #fff; }
+  button.active { border-color: var(--accent); background: rgba(79,168,255,0.18); color: #fff; }
   button.primary { border-color: var(--accent); background: rgba(79,168,255,0.22); color: #fff; font-weight: 600; }
   button.primary:hover { background: rgba(79,168,255,0.34); }
   button.danger-btn { border-color: rgba(255,92,108,0.5); color: #ffb3bb; }
@@ -134,31 +137,32 @@
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 7px 10px;
-    font-size: 11px;
+    font-size: 10.8px;
     font-family: "Cascadia Code", Consolas, monospace;
     color: #d6def0;
     pointer-events: none;
-    line-height: 1.5;
+    line-height: 1.48;
     backdrop-filter: blur(6px);
   }
   .map-legend {
     position: absolute;
     right: 12px; top: 12px;
-    background: rgba(15, 17, 23, 0.88);
+    background: rgba(15, 17, 23, 0.90);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 7px 10px;
-    font-size: 11px;
+    font-size: 10.8px;
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
   .leg-row { display: flex; align-items: center; gap: 6px; }
-  .leg-row a { color: #b9d6ff; text-decoration: none; font-size: 10.5px; }
+  .leg-row a { color: #b9d6ff; text-decoration: none; font-size: 10.2px; }
   .leg-row a:hover { text-decoration: underline; }
   .swatch { width: 14px; height: 3px; border-radius: 2px; flex-shrink: 0; }
+  .swatch-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .cbar {
-    width: 125px; height: 8px; border-radius: 3px;
+    width: 130px; height: 8px; border-radius: 3px;
     background: linear-gradient(90deg, #30123b, #4145ab, #2ab07f, #faba39, #d23105, #7a0403);
     border: 1px solid rgba(255,255,255,0.2);
   }
@@ -170,8 +174,32 @@
     flex-direction: column;
     gap: 10px;
     min-height: 0;
+    min-width: 0;
   }
-  .video-card { flex: 1.04; min-height: 0; }
+  .video-card { flex: 1.02; min-height: 0; }
+  .pov-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4.5px 11px;
+    background: rgba(255, 210, 45, 0.10);
+    border-bottom: 1px solid rgba(255, 210, 45, 0.28);
+    font-size: 10.8px;
+    color: #fff3c2;
+    flex-shrink: 0;
+  }
+  .pov-banner b { color: var(--photon); }
+  .pov-sync-pill {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 10.5px;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    background: rgba(45, 226, 230, 0.14);
+    border: 1px solid rgba(45, 226, 230, 0.4);
+    color: var(--cyan);
+    white-space: nowrap;
+  }
   .video-stage {
     flex: 1;
     min-height: 0;
@@ -182,7 +210,7 @@
     position: relative;
     overflow: hidden;
   }
-  #ytFrame {
+  #ytPlayerMount, #ytPlayerMount iframe {
     width: 100%;
     height: 100%;
     border: 0;
@@ -195,15 +223,44 @@
     background: #000;
     display: none;
   }
+  .kf-strip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    overflow-x: auto;
+    min-width: 0;
+    max-width: 100%;
+    border-top: 1px solid var(--border);
+    background: #131620;
+    flex-shrink: 0;
+  }
+  .kf-strip::-webkit-scrollbar { height: 5px; }
+  .kf-strip::-webkit-scrollbar-thumb { background: #2f364b; border-radius: 3px; }
+  .kf-chip {
+    flex-shrink: 0;
+    padding: 3px 7px;
+    font-size: 10.5px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: #d6def0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .kf-chip span.t { color: var(--cyan); font-family: "Cascadia Code", Consolas, monospace; margin-right: 4px; }
+  .kf-chip:hover { border-color: var(--cyan); color: #fff; }
+  .kf-chip.active { border-color: var(--photon); background: rgba(255, 210, 45, 0.16); color: #fff; }
+
   .video-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 6px 10px;
+    padding: 5px 10px;
     border-top: 1px solid var(--border);
     background: var(--panel-2);
-    font-size: 11px;
+    font-size: 10.8px;
     flex-shrink: 0;
     flex-wrap: wrap;
   }
@@ -211,33 +268,135 @@
   .video-bar a:hover { text-decoration: underline; }
   .mono { font-family: "Cascadia Code", Consolas, monospace; }
 
-  /* SLAM + Docs Card */
-  .slam-card { flex: 0.96; min-height: 0; }
+  /* Bottom-Right Tabbed Card */
+  .slam-card { flex: 0.98; min-height: 0; }
   .slam-body {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 9px 12px;
+    padding: 8px 11px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
   .slam-body::-webkit-scrollbar { width: 6px; }
   .slam-body::-webkit-scrollbar-thumb { background: #2f364b; border-radius: 3px; }
-  .tab-bar { display: flex; gap: 4px; }
-  .tab-btn { padding: 3px 8px; font-size: 11px; }
+  .tab-bar { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tab-btn { padding: 3px 7.5px; font-size: 10.8px; }
+
+  /* Dual Track Identity Cards */
+  .track-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .track-card {
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 10.6px;
+    line-height: 1.45;
+  }
+  .track-card.photon {
+    background: rgba(255, 210, 45, 0.08);
+    border: 1px solid rgba(255, 210, 45, 0.38);
+  }
+  .track-card.pulsar {
+    background: rgba(94, 227, 120, 0.07);
+    border: 1px solid rgba(94, 227, 120, 0.34);
+  }
+  .track-card h4 { font-size: 11.4px; margin-bottom: 3px; display: flex; align-items: center; justify-content: space-between; }
+  .track-card.photon h4 { color: var(--photon); }
+  .track-card.pulsar h4 { color: var(--pulsar); }
+  .pov-pill-mini {
+    font-size: 9.5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--photon);
+    color: #111;
+    font-weight: 700;
+  }
+
+  /* Keyframe Table */
+  .kf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+  }
+  .kf-table th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--panel);
+  }
+  .kf-table td {
+    padding: 4.5px 6px;
+    border-bottom: 1px solid rgba(42, 48, 66, 0.55);
+    vertical-align: top;
+    color: #cfd8ec;
+  }
+  .kf-table tr { cursor: pointer; transition: background .12s; }
+  .kf-table tbody tr:hover { background: rgba(79, 168, 255, 0.12); }
+  .kf-table tbody tr.active-row { background: rgba(255, 210, 45, 0.13); }
+  .kf-t { font-family: "Cascadia Code", Consolas, monospace; color: var(--cyan); white-space: nowrap; font-weight: 600; }
+  .kf-s { font-family: "Cascadia Code", Consolas, monospace; color: var(--photon); white-space: nowrap; }
+  .kf-note { color: var(--muted); font-size: 10px; margin-top: 1px; }
+
+  /* Download Cards */
+  .dl-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .dl-card {
+    background: rgba(13, 15, 22, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color .15s, background .15s;
+  }
+  .dl-card:hover { border-color: var(--accent); background: rgba(79, 168, 255, 0.1); }
+  .dl-card.featured { border-color: rgba(255, 210, 45, 0.45); background: rgba(255, 210, 45, 0.06); }
+  .dl-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; }
+  .dl-card-sub { font-size: 10px; color: var(--muted); line-height: 1.35; }
+  .dl-badge {
+    font-size: 9.5px; padding: 1px 5px; border-radius: 4px;
+    background: rgba(79, 168, 255, 0.16); color: #bfe0ff;
+    font-family: "Cascadia Code", Consolas, monospace;
+  }
+  .dl-card.featured .dl-badge { background: rgba(255, 210, 45, 0.22); color: var(--photon); }
+  .csv-preview {
+    background: #0c0e14;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 10px;
+    color: #b8c6e4;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.42;
+  }
 
   .tech-box {
     background: rgba(13, 15, 22, 0.72);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 8px 11px;
-    font-size: 11px;
-    line-height: 1.5;
+    padding: 8px 10px;
+    font-size: 10.8px;
+    line-height: 1.48;
     color: #c7d1e6;
   }
   .tech-box h3 {
-    font-size: 11.4px;
+    font-size: 11.2px;
     font-weight: 700;
     color: #eff4ff;
     margin-bottom: 5px;
@@ -247,7 +406,7 @@
     gap: 6px;
   }
   .tech-tag {
-    font-size: 10px;
+    font-size: 9.8px;
     font-weight: 600;
     padding: 1px 6px;
     border-radius: 4px;
@@ -265,7 +424,7 @@
   .tech-list a:hover { text-decoration: underline; }
   .tech-code {
     font-family: "Cascadia Code", Consolas, monospace;
-    font-size: 10.4px;
+    font-size: 10.2px;
     background: rgba(255,255,255,0.06);
     padding: 0 4px;
     border-radius: 3px;
@@ -278,7 +437,7 @@
     background: rgba(255, 92, 108, 0.08);
     border: 1px solid rgba(255, 92, 108, 0.25);
     color: #f3c4c9;
-    font-size: 10.6px;
+    font-size: 10.4px;
   }
 
   .dropzone {
@@ -286,7 +445,7 @@
     border-radius: 8px;
     padding: 10px 12px;
     text-align: center;
-    font-size: 11.5px;
+    font-size: 11.2px;
     color: var(--muted);
     background: rgba(255,255,255,0.015);
     transition: border-color .15s, background .15s;
@@ -302,9 +461,9 @@
     padding: 6px 8px;
   }
   .metric-lbl { font-size: 10px; color: var(--muted); }
-  .metric-val { font-size: 13px; font-weight: 700; margin-top: 2px; font-family: "Cascadia Code", Consolas, monospace; }
-  .metric-sub { font-size: 10px; color: #7e8aa6; margin-top: 1px; }
-  .status-line { font-size: 11px; color: var(--muted); }
+  .metric-val { font-size: 12.8px; font-weight: 700; margin-top: 2px; font-family: "Cascadia Code", Consolas, monospace; }
+  .metric-sub { font-size: 9.8px; color: #7e8aa6; margin-top: 1px; }
+  .status-line { font-size: 10.8px; color: var(--muted); }
   .status-line.err { color: var(--danger); }
   .status-line.ok { color: var(--ok); }
 
@@ -314,13 +473,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 12px;
+    gap: 5px 10px;
     padding: 5px 11px;
     background: var(--panel-2);
     border-bottom: 1px solid var(--border);
-    font-size: 10.8px;
+    font-size: 10.6px;
     color: #c9d2e6;
-    line-height: 1.38;
+    line-height: 1.36;
     flex-shrink: 0;
   }
   .formula-pill {
@@ -328,17 +487,17 @@
     background: rgba(79, 168, 255, 0.11);
     border: 1px solid rgba(79, 168, 255, 0.28);
     color: #eef4ff;
-    padding: 1.5px 7px;
+    padding: 1px 7px;
     border-radius: 6px;
-    font-size: 11.2px;
+    font-size: 11px;
     white-space: nowrap;
   }
-  .formula-note { color: var(--muted); font-size: 10.6px; }
+  .formula-note { color: var(--muted); font-size: 10.4px; }
   .formula-note b { color: #dce4f7; font-weight: 600; }
   .chart-wrap { position: relative; flex: 1; min-height: 0; }
   #curvCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
 
-  .dl-links { display: flex; gap: 5px; font-size: 10.8px; flex-wrap: wrap; }
+  .dl-links { display: flex; gap: 5px; font-size: 10.5px; flex-wrap: wrap; }
   .dl-links a {
     color: var(--accent);
     text-decoration: none;
@@ -355,6 +514,7 @@
     .map-wrap { height: 420px; }
     .chart-wrap { height: 170px; }
     .video-stage { height: 320px; }
+    .track-compare, .dl-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -364,7 +524,7 @@
     <div class="badge"></div>
     <div>
       <h1>Stardust Racers — SLAM &amp; Track GT Inspector</h1>
-      <div class="sub">2D 트랙 좌표: OSM 항공 정사영상 트레이싱 (Z 고도 없음) · 공식 3D 값: 요약 스칼라 스펙만 공개 (3D CAD 비공개)</div>
+      <div class="sub">듀얼링 코스터 (노랑 Photon · 초록 Pulsar) · 2D OSM 항공 정사영상 GT + POV 비디오 타임라인 연동 + 브라우저 Sim(2) SLAM 평가</div>
     </div>
   </div>
   <div class="header-right">
@@ -381,12 +541,12 @@
   <!-- Top-Left: Interactive 2D ENU Map -->
   <section class="card">
     <div class="card-head">
-      <div class="card-title">2D ENU 트랙 맵 <span style="color:var(--muted);font-weight:400">(휠 확대/축소 · 드래그 이동 · 호버 검사)</span></div>
+      <div class="card-title">2D ENU 트랙 맵 <span style="color:var(--muted);font-weight:400">(휠 확대 · 드래그 · 호버)</span></div>
       <div class="controls">
         <select id="trackSelect" title="표시 트랙 선택">
-          <option value="both">양쪽 트랙 (Photon + Pulsar)</option>
-          <option value="photon_yellow">Photon (노랑 · POV 영상)</option>
-          <option value="pulsar_green">Pulsar (초록)</option>
+          <option value="both">양쪽 트랙 (노랑 Photon + 초록 Pulsar)</option>
+          <option value="photon_yellow">Photon (노랑 · ★ POV 영상 경로)</option>
+          <option value="pulsar_green">Pulsar (초록 · 듀얼링 상대 레인)</option>
         </select>
         <button id="modeTrack" class="active">트랙 색상</button>
         <button id="modeCurv">곡률 히트맵 |κ|</button>
@@ -397,46 +557,46 @@
     <div class="map-wrap">
       <canvas id="mapCanvas"></canvas>
       <div class="map-legend">
-        <div class="leg-row"><span class="swatch" style="background:var(--photon)"></span>Photon (Yellow · POV) <a href="https://www.openstreetmap.org/way/1284569294" target="_blank" rel="noopener">OSM↗</a></div>
-        <div class="leg-row"><span class="swatch" style="background:var(--pulsar)"></span>Pulsar (Green) <a href="https://www.openstreetmap.org/way/1284569304" target="_blank" rel="noopener">OSM↗</a></div>
-        <div class="leg-row"><span class="swatch" style="background:#8a92a8;height:6px;opacity:0.5"></span>Station (ENU 0,0) <a href="https://www.openstreetmap.org/way/931026572" target="_blank" rel="noopener">OSM↗</a></div>
+        <div class="leg-row"><span class="swatch" style="background:var(--photon)"></span><b>Photon (노랑)</b> · ★ 임베드 POV 경로 <a href="https://www.openstreetmap.org/way/1284569294" target="_blank" rel="noopener">OSM↗</a></div>
+        <div class="leg-row"><span class="swatch" style="background:var(--pulsar)"></span><b>Pulsar (초록)</b> · 듀얼링 상대 레인 <a href="https://www.openstreetmap.org/way/1284569304" target="_blank" rel="noopener">OSM↗</a></div>
+        <div class="leg-row"><span class="swatch-dot" style="background:var(--cyan);border:1.5px solid #fff"></span>POV 영상 추정 위치 (t ↔ s 연동)</div>
+        <div class="leg-row"><span class="swatch" style="background:#8a92a8;height:6px;opacity:0.5"></span>Station (ENU 0, 0) <a href="https://www.openstreetmap.org/way/931026572" target="_blank" rel="noopener">OSM↗</a></div>
         <div id="cbarWrap" style="display:none;margin-top:3px;">
           <div style="font-size:10px;color:var(--muted);margin-bottom:2px;" id="cbarTitle">|κ_2D| 0 → 0.08 1/m</div>
           <div class="cbar"></div>
         </div>
       </div>
-      <div class="map-hud" id="mapHud">트랙 위에 마우스를 올리면 ENU 좌표 (x, y), 진행방향, 2D 곡률 κ, 곡률반경 R이 표시됩니다.</div>
+      <div class="map-hud" id="mapHud">트랙에 마우스를 올리거나 우측 타임라인 키프레임을 클릭하면 ENU 좌표 (x, y), 곡률 κ, 곡률반경 R이 표시됩니다.</div>
     </div>
   </section>
 
   <!-- Bottom-Left: Signed 2D Curvature Chart -->
   <section class="card chart-card">
     <div class="card-head">
-      <div class="card-title">2D 평면 곡률 프로파일 κ<sub>2D</sub>(s) [1/m] <span style="color:var(--muted);font-weight:400">(맵과 실시간 연동)</span></div>
+      <div class="card-title">2D 평면 곡률 프로파일 κ<sub>2D</sub>(s) [1/m] <span style="color:var(--muted);font-weight:400">(맵 · POV 재생 실시간 연동)</span></div>
       <div class="dl-links">
-        <a href="./gt/photon_yellow_1m_enu.csv" download>Photon CSV</a>
-        <a href="./gt/pulsar_green_1m_enu.csv" download>Pulsar CSV</a>
-        <a href="./gt/stardust_racers.geojson" download>GeoJSON</a>
-        <a href="./gt/stardust_specs.json" target="_blank">Specs JSON</a>
-        <a href="./eval_slam_2d.py" download>Python CLI</a>
+        <a href="./gt/photon_yellow_1m_enu.csv" download>Photon CSV ↓</a>
+        <a href="./gt/pulsar_green_1m_enu.csv" download>Pulsar CSV ↓</a>
+        <a href="./gt/sample_demo_slam_tum.txt" download>샘플 TUM ↓</a>
+        <a href="./gt/stardust_racers.geojson" download>GeoJSON ↓</a>
       </div>
     </div>
     <div class="formula-strip">
       <span class="formula-pill">s<sub>i</sub> = Σ √(Δx<sub>k</sub>² + Δy<sub>k</sub>²) &nbsp;[m]</span>
-      <span class="formula-note"><b>s</b>: 출발점(1차 런치, s=0)부터 2D 수평 레일을 따라 이동한 <b>누적 호길이(arc length)</b></span>
-      <span class="formula-pill">κ<sub>2D</sub>(s) = (x′y″ − y′x″) / (x′² + y′²)<sup>3/2</sup> = ±1 / R(s) &nbsp;[1/m]</span>
-      <span class="formula-note"><b>κ<sub>2D</sub></b>: 2D 회전 반경 R의 역수 (<b>0</b>=직선, <b>+</b>=좌회전 CCW, <b>−</b>=우회전 CW, |κ|=0.05 → R=20m, |κ|=0.10 → R=10m · 3D 고도 Z 미포함)</span>
+      <span class="formula-note"><b>s</b>: 출발점(1차 런치, s=0)부터 2D 수평 레일 <b>누적 호길이</b></span>
+      <span class="formula-pill">κ<sub>2D</sub>(s) = (x′y″ − y′x″) / (x′² + y′²)<sup>3/2</sup> = ±1 / R(s)</span>
+      <span class="formula-note"><b>0</b>=직선 · <b>+</b>=좌회전(CCW) · <b>−</b>=우회전(CW) · |κ|=0.05 → R=20m</span>
     </div>
     <div class="chart-wrap">
       <canvas id="curvCanvas"></canvas>
     </div>
   </section>
 
-  <!-- Right Column: YouTube Embed / Local MP4 Player + Technical Docs / Client-side SLAM Evaluator -->
+  <!-- Right Column: POV Video + Timeline / Downloads / Tech Docs / SLAM Eval -->
   <div class="right-col">
     <section class="card video-card">
       <div class="card-head">
-        <div class="card-title">POV 영상 플레이어 <span style="color:var(--muted);font-weight:400">(YouTube 임베드 / 로컬 MP4)</span></div>
+        <div class="card-title">POV 영상 플레이어</div>
         <div class="controls">
           <select id="videoSourceSelect" title="POV 영상 선택">
             <option value="yt_7ai4RDs1aac">YouTube: Front Seat POVs (4:3 GoPro · Photon)</option>
@@ -446,21 +606,21 @@
           <input type="file" id="localVideoInput" accept="video/*" style="display:none;" />
         </div>
       </div>
+      <div class="pov-banner">
+        <span>★ 임베딩된 POV 영상 2종 모두 <b>노란색 Photon 트랙</b> 주행 영상입니다 (초록색 Pulsar는 옆에서 교차하는 상대 레인)</span>
+        <span class="pov-sync-pill" id="povSyncPill">POV 00:00 · s ≈ 1265 m</span>
+      </div>
       <div class="video-stage">
-        <iframe
-          id="ytFrame"
-          src="https://www.youtube-nocookie.com/embed/7ai4RDs1aac?rel=0"
-          title="Stardust Racers Front Seat POV"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+        <div id="ytPlayerMount"></div>
         <video id="localVideo" controls playsinline></video>
       </div>
+      <!-- Quick Clickable Keyframe Chips (Seeks YouTube / Local MP4 & Highlights Map) -->
+      <div class="kf-strip" id="kfStrip" title="클릭하면 해당 시점으로 POV 영상 이동 + 2D 맵 위치 하이라이트"></div>
+
       <div class="video-bar" id="ytInfoBar">
-        <span id="ytCredit">출처: <b>Front Seat POVs</b> (CoasterDash / Jesiah Olson) · Photon(노랑) 트랙 4:3 GoPro</span>
+        <span id="ytCredit">출처: <b>Front Seat POVs</b> (CoasterDash / Jesiah Olson) · 4:3 GoPro</span>
         <div class="controls">
-          <a id="ytOrigLink" href="https://www.youtube.com/watch?v=7ai4RDs1aac" target="_blank" rel="noopener">YouTube 원본 열기 ↗</a>
+          <a id="ytOrigLink" href="https://www.youtube.com/watch?v=7ai4RDs1aac" target="_blank" rel="noopener">YouTube 원본 ↗</a>
           <button id="btnOpenLocalMp4" title="내 PC의 MP4를 열어 프레임 단위(-1f/+1f)로 검사 (서버 업로드 없음)">로컬 MP4 열기</button>
         </div>
       </div>
@@ -481,22 +641,103 @@
     <section class="card slam-card">
       <div class="card-head">
         <div class="tab-bar">
-          <button id="tabNotes" class="tab-btn active">GT 출처 · 파이프라인 · 오차 분석</button>
-          <button id="tabEval" class="tab-btn">SLAM Sim(2) 평가</button>
+          <button id="tabTimeline" class="tab-btn active">타임라인 · 트랙</button>
+          <button id="tabDownloads" class="tab-btn">GT 다운로드</button>
+          <button id="tabNotes" class="tab-btn">출처 · 오차</button>
+          <button id="tabEval" class="tab-btn">SLAM 평가</button>
         </div>
         <div class="controls">
-          <select id="evalUpAxis" title="SLAM 수직축">
-            <option value="auto">Up: Auto PCA</option>
-            <option value="y">Up: Y (OpenCV)</option>
-            <option value="z">Up: Z</option>
-          </select>
           <button id="btnDemoSlam" class="primary">합성 SLAM 데모</button>
           <button id="btnClearSlam" class="danger-btn" style="display:none;">초기화</button>
         </div>
       </div>
       <div class="slam-body">
-        <!-- Tab 1: Researcher Technical Spec -->
-        <div id="paneNotes" style="display:flex;flex-direction:column;gap:8px;">
+        <!-- Tab 1: Dual-Track Identity + Visually Inferred Video <-> Track Keyframe Timeline -->
+        <div id="paneTimeline" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="track-compare">
+            <div class="track-card photon">
+              <h4><span>● Photon (노란색 트랙)</span><span class="pov-pill-mini">임베드 POV 경로</span></h4>
+              1차 런치 기준 <b>오른쪽(남동쪽)</b> 레인 · OSM <span class="tech-code">Way 1284569294</span> (2D 1,281.9 m).<br />
+              시그니처 교차 인버전: <b>Barrel Roll Downdrop</b>. SLAM 평가 시 <span class="tech-code">--track photon</span> 매칭.
+            </div>
+            <div class="track-card pulsar">
+              <h4><span>● Pulsar (초록색 트랙)</span></h4>
+              1차 런치 기준 <b>왼쪽(북서쪽)</b> 레인 · OSM <span class="tech-code">Way 1284569304</span> (2D 1,283.6 m).<br />
+              시그니처 교차 인버전: <b>Zero-G Roll</b>. 동시 출발해 바로 옆에서 교차하는 동적 물체(상대 열차) 역할.
+            </div>
+          </div>
+
+          <div class="tech-box" style="padding:7px 9px;">
+            <h3>
+              <span>POV 비디오(4:3 GoPro) 시점 ↔ Photon 트랙 위치 추론 타임라인</span>
+              <span class="tech-tag">행 클릭 시 영상 점프 + 맵 표시</span>
+            </h3>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">
+              ※ 실제 4:3 GoPro 영상(<span class="tech-code">7ai4RDs1aac</span>, 82.7s)의 2초 간격 프레임을 직접 판독해 Photon ENU 지형에 정합한 <b>시각 추론 키프레임</b>입니다(근사치 ±1–2s / ±15–25m, 하드웨어 GPS 동기화 아님). 재생 시 사이안(청록) 마커가 구간 선형 보간으로 실시간 이동합니다.
+            </div>
+            <table class="kf-table">
+              <thead>
+                <tr><th>시점 t</th><th>트랙 s</th><th>구간 &amp; SLAM 난제 포인트</th></tr>
+              </thead>
+              <tbody id="kfTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Embedded GT Trajectory Downloads & Format Spec -->
+        <div id="paneDownloads" style="display:none;flex-direction:column;gap:8px;">
+          <div class="tech-box">
+            <h3>
+              <span>GT Trajectory 파일 다운로드 (로컬 SLAM 평가 / 논문·실험용)</span>
+              <span class="tech-tag">WGS84 → Local ENU [m]</span>
+            </h3>
+            <div class="dl-grid" style="margin-top:6px;">
+              <a class="dl-card featured" href="./gt/photon_yellow_1m_enu.csv" download>
+                <div class="dl-card-top"><span>photon_yellow_1m_enu.csv</span><span class="dl-badge">★ POV GT</span></div>
+                <div class="dl-card-sub">노란색 Photon 트랙 1 m 등간격 스플라인 (1,282행 · s, x, y, heading, κ_2D)</div>
+              </a>
+              <a class="dl-card" href="./gt/pulsar_green_1m_enu.csv" download>
+                <div class="dl-card-top"><span>pulsar_green_1m_enu.csv</span><span class="dl-badge">CSV 1m</span></div>
+                <div class="dl-card-sub">초록색 Pulsar 트랙 1 m 등간격 스플라인 (1,284행 · s, x, y, heading, κ_2D)</div>
+              </a>
+              <a class="dl-card" href="./gt/sample_demo_slam_tum.txt" download>
+                <div class="dl-card-top"><span>sample_demo_slam_tum.txt</span><span class="dl-badge">TUM 샘플</span></div>
+                <div class="dl-card-sub">드리프트 포함 테스트용 TUM 포맷 궤적 — 다운받아 [SLAM 평가]에 드롭 가능</div>
+              </a>
+              <a class="dl-card" href="./gt/pov_7ai4RDs1aac_keyframes.json" download>
+                <div class="dl-card-top"><span>pov_7ai4RDs1aac_keyframes.json</span><span class="dl-badge">t ↔ s JSON</span></div>
+                <div class="dl-card-sub">4:3 GoPro 영상 시점(t) ↔ Photon 트랙 위치(s, x, y) 시각 추론 키프레임 14개</div>
+              </a>
+              <a class="dl-card" href="./gt/stardust_racers.geojson" download>
+                <div class="dl-card-top"><span>stardust_racers.geojson</span><span class="dl-badge">GeoJSON</span></div>
+                <div class="dl-card-sub">WGS84 위경도 원본(QGIS / kepler.gl / Google Earth Pro 바로 열기)</div>
+              </a>
+              <a class="dl-card" href="./eval_slam_2d.py" download>
+                <div class="dl-card-top"><span>eval_slam_2d.py</span><span class="dl-badge">Python CLI</span></div>
+                <div class="dl-card-sub">로컬 터미널에서 Sim(2) ICP 정렬 + 오차 히트맵 PNG 자동 생성 스크립트</div>
+              </a>
+              <a class="dl-card" href="./gt/photon_yellow_raw_enu.csv" download>
+                <div class="dl-card-top"><span>photon_yellow_raw_enu.csv</span><span class="dl-badge">Raw 99pt</span></div>
+                <div class="dl-card-sub">보간 전 OSM 원본 정점 99개 (ENU 미터 좌표)</div>
+              </a>
+              <a class="dl-card" href="./gt/stardust_specs.json" target="_blank">
+                <div class="dl-card-top"><span>stardust_specs.json</span><span class="dl-badge">Specs JSON</span></div>
+                <div class="dl-card-sub">공식 스칼라 제원(1,524 m / 40.5 m / 99.8 km/h) 및 ENU 원점 위경도</div>
+              </a>
+            </div>
+          </div>
+
+          <div class="tech-box">
+            <h3><span>photon_yellow_1m_enu.csv 미리보기 &amp; SLAM 입력 포맷</span></h3>
+            <div class="csv-preview" id="csvPreviewBox">로딩 중...</div>
+            <div style="font-size:10.3px;color:var(--muted);margin-top:5px;">
+              <b>[SLAM 평가] 지원 입력:</b> TUM (<span class="tech-code">t tx ty tz qx qy qz qw</span>), KITTI (12열 <span class="tech-code">3×4</span>), CSV (<span class="tech-code">x,y,z</span> 또는 <span class="tech-code">t,x,y,z</span>), NumPy <span class="tech-code">.npy</span> (<span class="tech-code">(N,3)</span> / <span class="tech-code">(N,4,4)</span>).
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Researcher Technical Spec -->
+        <div id="paneNotes" style="display:none;flex-direction:column;gap:8px;">
           <div class="tech-box">
             <h3>
               <span>1. 2D GT 획득 출처 &amp; 외부 참조 링크</span>
@@ -505,7 +746,7 @@
             <ul class="tech-list">
               <li><b>OSM 원본 폴리라인:</b> Closed-loop <a href="https://www.openstreetmap.org/way/1284569294" target="_blank" rel="noopener"><span class="tech-code">Way 1284569294</span></a> (Photon/Yellow, 99 vertices, v6) · <a href="https://www.openstreetmap.org/way/1284569304" target="_blank" rel="noopener"><span class="tech-code">Way 1284569304</span></a> (Pulsar/Green, 102 vertices, v7) · Station <a href="https://www.openstreetmap.org/way/931026572" target="_blank" rel="noopener"><span class="tech-code">Way 931026572</span></a>.</li>
               <li><b>디지털화 기반 영상:</b> 2025-03-19 트랙 완공 직후 <b>Orange County Orthoimagery</b>(항공 정사영상, ~15 cm/px GSD) 위 수동 디지타이징(곡선부 정점 간격 median ~8.2 m, 직선 LSM 런치 구간 최대 ~110 m).</li>
-              <li><b>3D 시각화 참조:</b> <a href="https://earth.google.com/web/search/Universal+Epic+Universe,+%ec%97%90%ed%94%bd+%eb%8c%80%eb%a1%9c+%ec%98%ac%eb%9e%9c%eb%8f%84+%ed%94%8c%eb%a1%9c%eb%a6%ac%eb%8b%a4+%eb%af%b8%ea%b5%ad/@28.44096374,-81.44561374,35.44966271a,617.41532167d,35y,-163.46138509h,74.86751092t,0r/data=CiwiJgokCREYuYXDs0BAERMYuYXDs0DAGdbVvBRWS0xAIYaR9eyOuUzAQgIIAUICCAA" target="_blank" rel="noopener">Google Earth 3D (Universal Epic Universe · Stardust Racers) ↗</a>에서 3D 지형·주변 구조물·트랙 배치를 직접 입체 확인 가능.</li>
+              <li><b>3D 시각화 참조:</b> <a href="https://earth.google.com/web/search/Universal+Epic+Universe,+%ec%97%90%ed%94%bd+%eb%8c%80%eb%a1%9c+%ec%98%ac%eb%9e%9c%eb%8f%84+%ed%94%8c%eb%a1%9c%eb%a6%ac%eb%8b%a4+%eb%af%b8%ea%b5%ad/@28.44096374,-81.44561374,35.44966271a,617.41532167d,35y,-163.46138509h,74.86751092t,0r/data=CiwiJgokCREYuYXDs0BAERMYuYXDs0DAGdbVvBRWS0xAIYaR9eyOuUzAQgIIAUICCAA" target="_blank" rel="noopener">Google Earth 3D (Universal Epic Universe · Stardust Racers) ↗</a>에서 3D 지형·주변 구조물·트랙 배치를 입체 확인 가능.</li>
               <li><b>공식 3D 스펙 한계:</b> Mack Rides / Universal 3D centerline CAD 및 뱅킹(roll) 데이터는 비공개. 공개된 것은 스칼라 요약치(3D 길이 <b>1,524 m</b>, Δz <b>40.5 m</b>, 최고속도 <b>27.72 m/s</b>, closed-loop <b>0 m</b>)뿐임.</li>
             </ul>
           </div>
@@ -532,14 +773,25 @@
           </div>
         </div>
 
-        <!-- Tab 2: Client-Side SLAM Upload & Alignment Metrics -->
-        <div id="paneEval" style="display:none;flex-direction:column;gap:9px;">
+        <!-- Tab 4: Client-Side SLAM Upload & Alignment Metrics -->
+        <div id="paneEval" style="display:none;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11px;color:#cdd5e8;">기준 트랙: 상단 맵 선택 따름 (기본 <b>Photon 노랑</b>)</span>
+            <div class="controls">
+              <select id="evalUpAxis" title="SLAM 수직축">
+                <option value="auto">Up: Auto PCA</option>
+                <option value="y">Up: Y (OpenCV)</option>
+                <option value="z">Up: Z</option>
+              </select>
+              <a class="ext-link" href="./gt/sample_demo_slam_tum.txt" download style="padding:3px 7px;font-size:10.5px;">샘플 TUM ↓</a>
+            </div>
+          </div>
           <div class="dropzone" id="dropzone">
             <b>SLAM 궤적 파일 드래그 &amp; 드롭</b> 또는 클릭하여 브라우저에서 즉시 평가<br />
             <span>지원 형식: TUM (.txt), KITTI (.txt), CSV (x,y,z), NumPy (.npy) · 파일은 서버로 전송되지 않음</span>
             <input type="file" id="fileInput" accept=".txt,.csv,.npy" style="display:none;" />
           </div>
-          <div class="status-line" id="slamStatus">대기 중 — SLAM 결과 파일을 올리거나 [합성 SLAM 데모]로 Sim(2) 정렬을 미리 테스트해 보세요.</div>
+          <div class="status-line" id="slamStatus">대기 중 — SLAM 결과 파일을 올리거나 상단 [합성 SLAM 데모]로 Sim(2) 정렬을 바로 테스트해 보세요.</div>
           <div class="metrics-grid" id="metricsGrid" style="display:none;"></div>
         </div>
       </div>
@@ -553,14 +805,12 @@ const YT_VIDEOS = {
   yt_7ai4RDs1aac: {
     id: "7ai4RDs1aac",
     watchUrl: "https://www.youtube.com/watch?v=7ai4RDs1aac",
-    embedUrl: "https://www.youtube-nocookie.com/embed/7ai4RDs1aac?rel=0",
-    creditHtml: "출처: <b>Front Seat POVs</b> (CoasterDash / Jesiah Olson) · Photon(노랑) 트랙 4:3 GoPro",
+    creditHtml: "출처: <b>Front Seat POVs</b> (CoasterDash / Jesiah Olson) · 4:3 GoPro",
   },
   yt_jNxNVWiWbiM: {
     id: "jNxNVWiWbiM",
     watchUrl: "https://www.youtube.com/shorts/jNxNVWiWbiM",
-    embedUrl: "https://www.youtube-nocookie.com/embed/jNxNVWiWbiM?rel=0",
-    creditHtml: "출처: <b>National Coasters</b> (Jesiah Olson) · Photon(노랑) 트랙 9:16 Shorts",
+    creditHtml: "출처: <b>National Coasters</b> (Jesiah Olson) · 9:16 Shorts",
   },
 };
 
@@ -570,6 +820,12 @@ const state = {
   colorMode: "track",
   showMarkers: true,
   hoverS: null,
+  povTime: 0,
+  povS: 1265,
+  activeKfIdx: 0,
+  videoMode: "yt_7ai4RDs1aac",
+  ytPlayer: null,
+  ytReady: false,
   slam: null,
   cam: { cx: 85, cy: 30, scale: 3.0 },
   dragging: false,
@@ -581,8 +837,65 @@ const mapCanvas = document.getElementById("mapCanvas");
 const mapCtx = mapCanvas.getContext("2d");
 const curvCanvas = document.getElementById("curvCanvas");
 const curvCtx = curvCanvas.getContext("2d");
-const ytFrame = document.getElementById("ytFrame");
 const localVideo = document.getElementById("localVideo");
+const ytPlayerMount = document.getElementById("ytPlayerMount");
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const mm = Math.floor(s / 60).toString().padStart(2, "0");
+  const ss = (s % 60).toString().padStart(2, "0");
+  return `${mm}:${ss}`;
+}
+
+/** Piecewise-linear interpolation of Photon arc-length s(t) with modular wrap across s=1282->0. */
+function interpolateSFromTime(tSec) {
+  if (!state.gt || !state.gt.pov_keyframes) return 0;
+  const kfs = state.gt.pov_keyframes.keyframes;
+  const L = state.gt.tracks.photon_yellow.length;
+  if (tSec <= kfs[0].t) return kfs[0].s;
+  if (tSec >= kfs[kfs.length - 1].t) return kfs[kfs.length - 1].s;
+  for (let i = 0; i < kfs.length - 1; i++) {
+    const a = kfs[i], b = kfs[i + 1];
+    if (tSec >= a.t && tSec <= b.t) {
+      const f = (tSec - a.t) / Math.max(b.t - a.t, 1e-6);
+      // Forward wrap distance around closed loop
+      let ds = b.s - a.s;
+      if (ds < -L / 2) ds += L;
+      const sVal = ((a.s + f * ds) % L + L) % L;
+      return sVal;
+    }
+  }
+  return kfs[0].s;
+}
+
+function nearestKeyframeIdx(tSec) {
+  if (!state.gt || !state.gt.pov_keyframes) return 0;
+  const kfs = state.gt.pov_keyframes.keyframes;
+  let best = 0;
+  for (let i = 0; i < kfs.length; i++) {
+    if (tSec >= kfs[i].t - 0.5) best = i;
+  }
+  return best;
+}
+
+function updatePovSyncUI(tSec, forceHighlight = false) {
+  state.povTime = tSec;
+  state.povS = interpolateSFromTime(tSec);
+  const idx = nearestKeyframeIdx(tSec);
+  state.activeKfIdx = idx;
+  const kf = state.gt && state.gt.pov_keyframes ? state.gt.pov_keyframes.keyframes[idx] : null;
+  document.getElementById("povSyncPill").textContent =
+    `POV ${fmtTime(tSec)} · s ≈ ${Math.round(state.povS)} m${kf ? ` (${kf.short})` : ""}`;
+
+  document.querySelectorAll(".kf-chip").forEach((el, i) => el.classList.toggle("active", i === idx));
+  document.querySelectorAll("#kfTableBody tr").forEach((el, i) => el.classList.toggle("active-row", i === idx));
+
+  if (forceHighlight) {
+    updateHoverHud(state.povS, kf ? `POV ${fmtTime(tSec)} · ${kf.title}` : null);
+  }
+  drawMap();
+  drawCurvature();
+}
 
 function turboColor(t) {
   t = Math.max(0, Math.min(1, t));
@@ -763,6 +1076,7 @@ function drawMap() {
     }
   }
 
+  // SLAM overlay
   if (state.slam && state.slam.aligned_xy_err.length > 1) {
     const arr = state.slam.aligned_xy_err;
     ctx.lineWidth = 2.6;
@@ -778,6 +1092,32 @@ function drawMap() {
     ctx.beginPath(); ctx.arc(bx, by, 5.5, 0, Math.PI * 2); ctx.fillStyle = "#ff5c6c"; ctx.fill();
   }
 
+  // Live POV Video Sync Marker on Photon track
+  if (state.povS !== null && state.trackFilter !== "pulsar_green") {
+    const ph = state.gt.tracks.photon_yellow;
+    const pIdx = Math.max(0, Math.min(ph.length - 1, Math.round(state.povS)));
+    const pp = ph[pIdx];
+    const [px, py] = worldToScreen(pp.x, pp.y);
+    ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(45, 226, 230, 0.24)"; ctx.fill();
+    ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#2de2e6"; ctx.fill();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    const lbl = `POV ${fmtTime(state.povTime)} (${Math.round(state.povS)}m)`;
+    ctx.font = "600 10.5px Consolas, monospace";
+    const tw = ctx.measureText(lbl).width + 10;
+    const bx = Math.min(W - tw - 8, px + 11), by = Math.max(20, py - 18);
+    ctx.fillStyle = "rgba(15, 17, 23, 0.90)";
+    ctx.fillRect(bx, by - 12, tw, 17);
+    ctx.strokeStyle = "rgba(45, 226, 230, 0.65)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx, by - 12, tw, 17);
+    ctx.fillStyle = "#aef7f8";
+    ctx.fillText(lbl, bx + 5, by);
+  }
+
+  // Hover marker
   if (state.hoverS !== null) {
     const activeKey = state.trackFilter === "pulsar_green" ? "pulsar_green" : "photon_yellow";
     const pts = state.gt.tracks[activeKey];
@@ -789,6 +1129,7 @@ function drawMap() {
     ctx.strokeStyle = "#4fa8ff"; ctx.lineWidth = 2; ctx.stroke();
   }
 
+  // Scale bar
   const sbPx = 50 * state.cam.scale;
   const bx1 = W - 18, by = H - 22;
   ctx.strokeStyle = "#d8e0f5"; ctx.lineWidth = 2.5;
@@ -859,15 +1200,26 @@ function drawCurvature() {
     ctx.stroke();
   }
 
+  // Live POV vertical bar
+  if (state.povS !== null) {
+    const xx = sxOf(state.povS);
+    ctx.strokeStyle = "rgba(45, 226, 230, 0.9)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(xx, padT); ctx.lineTo(xx, H - padB); ctx.stroke();
+  }
+
+  // Hover vertical crosshair
   if (state.hoverS !== null) {
     const xx = sxOf(state.hoverS);
-    ctx.strokeStyle = "rgba(79, 168, 255, 0.85)";
+    ctx.strokeStyle = "rgba(79, 168, 255, 0.75)";
     ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 3]);
     ctx.beginPath(); ctx.moveTo(xx, padT); ctx.lineTo(xx, H - padB); ctx.stroke();
+    ctx.setLineDash([]);
   }
 }
 
-function updateHoverHud(sVal) {
+function updateHoverHud(sVal, extraHeader = null) {
   const hud = document.getElementById("mapHud");
   if (sVal === null || !state.gt) return;
   const activeKey = state.trackFilter === "pulsar_green" ? "pulsar_green" : "photon_yellow";
@@ -875,8 +1227,12 @@ function updateHoverHud(sVal) {
   const p = pts[Math.max(0, Math.min(pts.length - 1, Math.round(sVal)))];
   const deg = ((p.h * 180 / Math.PI) + 360) % 360;
   const rTxt = Math.abs(p.k) > 0.001 ? `${(1 / Math.abs(p.k)).toFixed(1)} m` : "∞ (직선)";
-  const name = activeKey === "photon_yellow" ? "Photon (Yellow)" : "Pulsar (Green)";
+  const name = activeKey === "photon_yellow" ? "Photon (노랑)" : "Pulsar (초록)";
+  const hdr = extraHeader
+    ? `<span style="color:#2de2e6">${extraHeader}</span><br>`
+    : "";
   hud.innerHTML =
+    hdr +
     `<b style="color:${activeKey === "photon_yellow" ? "#ffd22d" : "#5ee378"}">${name}</b> · s = <b>${p.s.toFixed(0)} m</b><br>` +
     `ENU: (${p.x.toFixed(1)} m E, ${p.y.toFixed(1)} m N) · Heading: ${deg.toFixed(1)}°<br>` +
     `κ_2D = <b>${p.k >= 0 ? "+" : ""}${p.k.toFixed(4)}</b> 1/m · R ≈ <b>${rTxt}</b>`;
@@ -979,17 +1335,76 @@ function updateColorbar() {
   }
 }
 
-// Video source switcher (YouTube Embed <-> Local MP4)
+// YouTube IFrame API + Fallback Embed + Live Sync Polling
+function mountFallbackIframe(videoId, startSec = 0, autoplay = false) {
+  const params = `rel=0&enablejsapi=1${startSec > 0 ? `&start=${Math.floor(startSec)}` : ""}${autoplay ? "&autoplay=1" : ""}`;
+  ytPlayerMount.innerHTML = `<iframe id="ytFallbackFrame" src="https://www.youtube-nocookie.com/embed/${videoId}?${params}" title="Stardust Racers POV" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+}
+
+window.onYouTubeIframeAPIReady = function () {
+  const v = YT_VIDEOS[state.videoMode] || YT_VIDEOS.yt_7ai4RDs1aac;
+  ytPlayerMount.innerHTML = `<div id="ytApiInner"></div>`;
+  state.ytPlayer = new YT.Player("ytApiInner", {
+    host: "https://www.youtube-nocookie.com",
+    videoId: v.id,
+    playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+    events: {
+      onReady: () => { state.ytReady = true; },
+    },
+  });
+};
+
+// Poll live YouTube player time for real-time map marker sync
+setInterval(() => {
+  if (state.videoMode === "local") return;
+  if (state.ytReady && state.ytPlayer && typeof state.ytPlayer.getCurrentTime === "function") {
+    try {
+      const pState = state.ytPlayer.getPlayerState();
+      if (pState === 1 || pState === 2) { // playing or paused after seek
+        const t = state.ytPlayer.getCurrentTime();
+        if (Number.isFinite(t) && Math.abs(t - state.povTime) > 0.08) {
+          updatePovSyncUI(t, false);
+        }
+      }
+    } catch (_) {}
+  }
+}, 120);
+
+function seekVideoTo(sec) {
+  updatePovSyncUI(sec, true);
+  if (state.videoMode === "local") {
+    localVideo.currentTime = sec;
+    return;
+  }
+  // Ensure 4:3 GoPro video (7ai4RDs1aac) is loaded when seeking keyframes
+  if (state.videoMode !== "yt_7ai4RDs1aac") {
+    videoSourceSelect.value = "yt_7ai4RDs1aac";
+    switchToYouTube("yt_7ai4RDs1aac");
+  }
+  if (state.ytReady && state.ytPlayer && typeof state.ytPlayer.seekTo === "function") {
+    state.ytPlayer.seekTo(sec, true);
+    state.ytPlayer.playVideo();
+  } else {
+    mountFallbackIframe("7ai4RDs1aac", sec, true);
+  }
+}
+
+// Video source switcher
 const videoSourceSelect = document.getElementById("videoSourceSelect");
 const localVideoInput = document.getElementById("localVideoInput");
 
 function switchToYouTube(key) {
   const v = YT_VIDEOS[key];
   if (!v) return;
+  state.videoMode = key;
   localVideo.pause();
   localVideo.style.display = "none";
-  ytFrame.style.display = "block";
-  if (ytFrame.src !== v.embedUrl) ytFrame.src = v.embedUrl;
+  ytPlayerMount.style.display = "block";
+  if (state.ytReady && state.ytPlayer && typeof state.ytPlayer.cueVideoById === "function") {
+    state.ytPlayer.cueVideoById(v.id);
+  } else {
+    mountFallbackIframe(v.id);
+  }
   document.getElementById("ytCredit").innerHTML = v.creditHtml;
   document.getElementById("ytOrigLink").href = v.watchUrl;
   document.getElementById("ytInfoBar").style.display = "flex";
@@ -1000,7 +1415,11 @@ function loadLocalVideoFile(file) {
   if (!file) return;
   if (state.localVideoUrl) URL.revokeObjectURL(state.localVideoUrl);
   state.localVideoUrl = URL.createObjectURL(file);
-  ytFrame.style.display = "none";
+  state.videoMode = "local";
+  if (state.ytReady && state.ytPlayer && typeof state.ytPlayer.pauseVideo === "function") {
+    try { state.ytPlayer.pauseVideo(); } catch (_) {}
+  }
+  ytPlayerMount.style.display = "none";
   localVideo.style.display = "block";
   localVideo.src = state.localVideoUrl;
   videoSourceSelect.value = "local";
@@ -1018,15 +1437,14 @@ videoSourceSelect.addEventListener("change", () => {
 });
 document.getElementById("btnOpenLocalMp4").addEventListener("click", () => localVideoInput.click());
 document.getElementById("btnChangeLocalMp4").addEventListener("click", () => localVideoInput.click());
-localVideoInput.addEventListener("change", (e) => {
-  if (e.target.files[0]) loadLocalVideoFile(e.target.files[0]);
-});
+localVideoInput.addEventListener("change", (e) => { if (e.target.files[0]) loadLocalVideoFile(e.target.files[0]); });
 
 function updateVideoTelemetry() {
   const t = localVideo.currentTime || 0;
   const mins = Math.floor(t / 60).toString().padStart(2, "0");
   const secs = (t % 60).toFixed(2).padStart(5, "0");
   document.getElementById("videoTelemetry").textContent = `${mins}:${secs} · Frame ${Math.round(t * 30)}`;
+  updatePovSyncUI(t, false);
 }
 localVideo.addEventListener("timeupdate", updateVideoTelemetry);
 localVideo.addEventListener("seeked", updateVideoTelemetry);
@@ -1044,16 +1462,23 @@ document.querySelectorAll(".spd-btn").forEach((btn) => {
   });
 });
 
-// Bottom-right Tabs
-function setRightTab(tab) {
-  const isNotes = tab === "notes";
-  document.getElementById("paneNotes").style.display = isNotes ? "flex" : "none";
-  document.getElementById("paneEval").style.display = isNotes ? "none" : "flex";
-  document.getElementById("tabNotes").classList.toggle("active", isNotes);
-  document.getElementById("tabEval").classList.toggle("active", !isNotes);
+// Bottom-right 4-Tab Switcher
+const TABS = [
+  ["timeline", "tabTimeline", "paneTimeline"],
+  ["downloads", "tabDownloads", "paneDownloads"],
+  ["notes", "tabNotes", "paneNotes"],
+  ["eval", "tabEval", "paneEval"],
+];
+function setRightTab(target) {
+  for (const [id, btnId, paneId] of TABS) {
+    const active = id === target;
+    document.getElementById(btnId).classList.toggle("active", active);
+    document.getElementById(paneId).style.display = active ? "flex" : "none";
+  }
 }
-document.getElementById("tabNotes").addEventListener("click", () => setRightTab("notes"));
-document.getElementById("tabEval").addEventListener("click", () => setRightTab("eval"));
+for (const [id, btnId] of TABS) {
+  document.getElementById(btnId).addEventListener("click", () => setRightTab(id));
+}
 
 // Client-Side SLAM Evaluation UI
 function renderSlamResult(data, label) {
@@ -1093,12 +1518,9 @@ async function handleSlamFile(file) {
   const trackKey = state.trackFilter === "pulsar_green" ? "pulsar_green" : "photon_yellow";
   const upAxis = document.getElementById("evalUpAxis").value;
   try {
-    let xyz;
-    if (file.name.toLowerCase().endsWith(".npy")) {
-      xyz = CoasterSlamEval.parseNpy(await file.arrayBuffer());
-    } else {
-      xyz = CoasterSlamEval.parseTextTrajectory(await file.text());
-    }
+    const xyz = file.name.toLowerCase().endsWith(".npy")
+      ? CoasterSlamEval.parseNpy(await file.arrayBuffer())
+      : CoasterSlamEval.parseTextTrajectory(await file.text());
     setTimeout(() => {
       try {
         const res = CoasterSlamEval.evaluateTrajectory(xyz, state.gt.tracks[trackKey], state.gt.specs, trackKey, upAxis);
@@ -1152,11 +1574,54 @@ dropzone.addEventListener("drop", (e) => {
   if (e.dataTransfer.files[0]) handleSlamFile(e.dataTransfer.files[0]);
 });
 
+function populateKeyframesAndPreview() {
+  const kfs = state.gt.pov_keyframes ? state.gt.pov_keyframes.keyframes : [];
+  const strip = document.getElementById("kfStrip");
+  const tbody = document.getElementById("kfTableBody");
+
+  strip.innerHTML = kfs.map((kf, i) =>
+    `<button class="kf-chip${i === 0 ? " active" : ""}" data-t="${kf.t}" title="${kf.title} (s=${kf.s}m)">` +
+    `<span class="t">${fmtTime(kf.t)}</span>${kf.short}</button>`
+  ).join("");
+  strip.querySelectorAll(".kf-chip").forEach((btn) => {
+    btn.addEventListener("click", () => seekVideoTo(parseFloat(btn.dataset.t)));
+  });
+
+  tbody.innerHTML = kfs.map((kf, i) =>
+    `<tr class="${i === 0 ? "active-row" : ""}" data-t="${kf.t}">` +
+    `<td class="kf-t">${fmtTime(kf.t)}</td>` +
+    `<td class="kf-s">${kf.s} m</td>` +
+    `<td><b>${kf.title}</b> <span class="mono" style="color:#7e8aa6;font-size:9.8px">(${kf.x.toFixed(0)}E, ${kf.y.toFixed(0)}N)</span>` +
+    `<div class="kf-note">${kf.slam_note}</div></td></tr>`
+  ).join("");
+  tbody.querySelectorAll("tr").forEach((tr) => {
+    tr.addEventListener("click", () => seekVideoTo(parseFloat(tr.dataset.t)));
+  });
+
+  // Live CSV preview from loaded Photon data
+  const ph = state.gt.tracks.photon_yellow;
+  const previewLines = ["s_m,x_m,y_m,heading_rad,kappa_2d"];
+  for (let i = 0; i < Math.min(6, ph.length); i++) {
+    const p = ph[i];
+    previewLines.push(`${p.s.toFixed(2)},${p.x.toFixed(3)},${p.y.toFixed(3)},${p.h.toFixed(4)},${p.k.toFixed(5)}`);
+  }
+  previewLines.push(`... (total ${ph.length} uniform 1m samples, closed loop)`);
+  document.getElementById("csvPreviewBox").textContent = previewLines.join("\n");
+}
+
 async function init() {
+  // Mount YouTube embed immediately, then upgrade with IFrame API for live playback sync
+  mountFallbackIframe("7ai4RDs1aac");
+  const ytScript = document.createElement("script");
+  ytScript.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(ytScript);
+
   const resp = await fetch("./gt/gt_data.json");
   state.gt = await resp.json();
+  populateKeyframesAndPreview();
   resizeCanvases();
   resetCamera();
+  updatePovSyncUI(0, false);
 }
 
 window.addEventListener("resize", resizeCanvases);

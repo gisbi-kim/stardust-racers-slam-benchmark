@@ -20,7 +20,8 @@ Stardust Racers is a demanding real-world stress test for monocular/visual SLAM:
 ## Features (100% Static Web App + Python CLI)
 - **Interactive 2D ENU Metric Map:** Zoom/pan, hover ENU `(x, y)` / heading / signed 2D curvature `κ_2D` / radius `R`, curvature heatmap mode, and direct OSM links.
 - **Synchronized 2D Curvature Profile `κ_2D(s)`:** Exact formulas for cumulative 2D arc length `s` and signed planar curvature `κ_2D(s) = ±1/R(s)` synced to the map cursor.
-- **YouTube Embed + Local MP4 Frame Inspector:** Embeds official YouTube POVs (*Front Seat POVs* 4:3 GoPro `7ai4RDs1aac` and *National Coasters* Short `jNxNVWiWbiM`) with zero copyrighted video binaries hosted in this repo, plus a client-side local MP4 loader for `-1f/+1f` frame-step inspection.
+- **YouTube Embed + Live `t ↔ s` Keyframe Timeline + Local MP4 Frame Inspector:** Embeds official YouTube POVs (*Front Seat POVs* 4:3 GoPro `7ai4RDs1aac` and *National Coasters* Short `jNxNVWiWbiM`, both riding the **Yellow Photon** track) with visually-inferred timestamp-to-track (`t ↔ s`) keyframe chips & live synchronized map marker via YouTube IFrame API, plus a client-side local MP4 loader for `-1f/+1f` frame-step inspection.
+- **Embedded GT Trajectory Downloads (`gt/`):** One-click downloads & inline CSV preview for `photon_yellow_1m_enu.csv`, `pulsar_green_1m_enu.csv`, `pov_7ai4RDs1aac_keyframes.json`, `sample_demo_slam_tum.txt`, `stardust_racers.geojson`, and `eval_slam_2d.py`.
 - **In-Browser Sim(2) Trimmed Umeyama ICP Evaluator (`slam_eval.js`):** Drag & drop `TUM (.txt)`, `KITTI (.txt)`, `CSV (x,y,z)`, or `NumPy (.npy)` SLAM trajectories directly in the browser (never uploaded to any server) for instant Sim(2) alignment, 2D error heatmap overlay, 3D length / height / loop-drift sanity checks.
 
 ## GT Provenance & Error Budget (For SLAM Researchers)
