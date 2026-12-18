@@ -576,11 +576,16 @@
         </select>
         <button id="modeTrack" class="active">트랙 색상</button>
         <button id="modeCurv">곡률 히트맵 |κ|</button>
-        <button id="toggleAerial" class="active" title="Esri 위성/항공 정사영상 오버레이 켜기/끄기">항공사진</button>
-        <label class="opacity-ctrl" title="항공사진 투명도 조절">
+        <select id="basemapSelect" title="배경 지도 / 항공사진 선택">
+          <option value="ocpa2025">항공사진: OCPA 2025 (최신 7.6cm)</option>
+          <option value="osm">지도: OpenStreetMap (완공 지도)</option>
+          <option value="esri2024">항공사진: Esri 2024 (공사 중)</option>
+          <option value="none">배경 끄기 (그리드만)</option>
+        </select>
+        <label class="opacity-ctrl" title="배경 투명도 조절">
           <span>투명도</span>
-          <input type="range" id="aerialOpacity" min="0" max="100" value="58" />
-          <span id="aerialOpacityVal" class="mono">58%</span>
+          <input type="range" id="aerialOpacity" min="0" max="100" value="62" />
+          <span id="aerialOpacityVal" class="mono">62%</span>
         </label>
         <button id="toggleNodes">100m 마커</button>
         <button id="resetView">뷰 리셋</button>
@@ -588,7 +593,7 @@
     </div>
     <div class="map-wrap">
       <canvas id="mapCanvas"></canvas>
-      <div class="map-attr" id="mapAttr">Imagery © Esri, Maxar, Earthstar Geographics · Tracks © OpenStreetMap</div>
+      <div class="map-attr" id="mapAttr">Imagery © Orange County Property Appraiser (OCPA 2025, 3-in) · Tracks © OpenStreetMap</div>
       <div class="map-legend">
         <div class="leg-row"><span class="swatch" style="background:var(--photon)"></span><b>Photon (노랑)</b> · ★ 임베드 POV 경로 <a href="https://www.openstreetmap.org/way/1284569294" target="_blank" rel="noopener">OSM↗</a></div>
         <div class="leg-row"><span class="swatch" style="background:var(--pulsar)"></span><b>Pulsar (초록)</b> · 듀얼링 상대 레인 <a href="https://www.openstreetmap.org/way/1284569304" target="_blank" rel="noopener">OSM↗</a></div>
@@ -851,8 +856,8 @@ const state = {
   gt: null,
   trackFilter: "both",
   colorMode: "track",
-  showAerial: true,
-  aerialOpacity: 0.58,
+  basemap: "ocpa2025", // "ocpa2025" | "osm" | "esri2024" | "none"
+  aerialOpacity: 0.62,
   showMarkers: true,
   hoverS: null,
   povTime: 0,
@@ -868,10 +873,18 @@ const state = {
   localVideoUrl: null,
 };
 
-// Live Esri World Imagery XYZ tile cache & WGS84 <-> ENU <-> WebMercator helpers
+// Live Basemap Tile Cache (OCPA 2025 3-inch Orthoimagery, OSM Standard, Esri 2024)
 const tileCache = new Map();
 const WGS84_A = 6378137.0;
 const WGS84_E2 = 0.00669437999014;
+const MERC_HALF = 20037508.342789244;
+
+const BASEMAP_ATTR = {
+  ocpa2025: "Imagery © Orange County Property Appraiser (OCPA 2025, 7.6 cm/px) · Tracks © OpenStreetMap",
+  osm: "Map © OpenStreetMap contributors (ODbL)",
+  esri2024: "Imagery © Esri, Maxar (2024-04) · Tracks © OpenStreetMap",
+  none: "",
+};
 
 function enuToLatLon(x, y) {
   const lat0 = state.gt.specs.enu_origin.lat;
@@ -914,27 +927,43 @@ function tileToLatLon(xt, yt, z) {
   return [(latR * 180) / Math.PI, lon];
 }
 
-function getAerialTile(z, tx, ty) {
-  const key = `${z}/${ty}/${tx}`;
+function buildTileUrl(source, z, tx, ty) {
+  if (source === "ocpa2025") {
+    const tileW = (2 * MERC_HALF) / Math.pow(2, z);
+    const minX = -MERC_HALF + tx * tileW;
+    const maxY = MERC_HALF - ty * tileW;
+    const maxX = minX + tileW;
+    const minY = maxY - tileW;
+    return `https://vgispublic.ocpafl.org/server/rest/services/OCPA/Aerials2025/MapServer/export?bbox=${minX.toFixed(3)},${minY.toFixed(3)},${maxX.toFixed(3)},${maxY.toFixed(3)}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image`;
+  }
+  if (source === "osm") {
+    return `https://tile.openstreetmap.org/${z}/${tx}/${ty}.png`;
+  }
+  return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+}
+
+function getAerialTile(source, z, tx, ty) {
+  const key = `${source}/${z}/${ty}/${tx}`;
   let entry = tileCache.get(key);
   if (!entry) {
     const img = new Image();
     entry = { img, loaded: false, failed: false };
     img.onload = () => { entry.loaded = true; drawMap(); };
     img.onerror = () => { entry.failed = true; };
-    img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+    img.src = buildTileUrl(source, z, tx, ty);
     tileCache.set(key, entry);
   }
   return entry;
 }
 
 function drawAerialLayer(ctx, W, H) {
-  if (!state.showAerial || state.aerialOpacity <= 0.005 || !state.gt) return;
-  // Pick zoom level matching current screen meters-per-pixel (clamped 16..19 for crisp Esri orthoimagery)
+  if (state.basemap === "none" || state.aerialOpacity <= 0.005 || !state.gt) return;
   const lat0R = (state.gt.specs.enu_origin.lat * Math.PI) / 180;
   const mPerPx = 1 / Math.max(state.cam.scale, 0.2);
   const zFloat = Math.log2((156543.03392 * Math.cos(lat0R)) / mPerPx);
-  const z = Math.max(16, Math.min(19, Math.round(zFloat)));
+  const maxZ = state.basemap === "ocpa2025" ? 20 : 19;
+  // Slightly lower zoom for OCPA export to keep tile count snappy (<=16 tiles) while staying ultra-sharp
+  const z = Math.max(16, Math.min(maxZ, state.basemap === "ocpa2025" ? Math.floor(zFloat) : Math.round(zFloat)));
 
   const [wxMin, wyMax] = screenToWorld(0, 0);
   const [wxMax, wyMin] = screenToWorld(W, H);
@@ -945,14 +974,13 @@ function drawAerialLayer(ctx, W, H) {
   const [txMaxF, tyMaxF] = latLonToTile(latMin, lonMax, z);
   const tx0 = Math.floor(txMinF), tx1 = Math.floor(txMaxF);
   const ty0 = Math.floor(tyMinF), ty1 = Math.floor(tyMaxF);
-  // Safety guard against huge tile fan-out if zoomed extremely far out
   if ((tx1 - tx0 + 1) * (ty1 - ty0 + 1) > 49) return;
 
   ctx.save();
   ctx.globalAlpha = state.aerialOpacity;
   for (let ty = ty0; ty <= ty1; ty++) {
     for (let tx = tx0; tx <= tx1; tx++) {
-      const entry = getAerialTile(z, tx, ty);
+      const entry = getAerialTile(state.basemap, z, tx, ty);
       if (!entry.loaded) continue;
       const [tlLat, tlLon] = tileToLatLon(tx, ty, z);
       const [brLat, brLon] = tileToLatLon(tx + 1, ty + 1, z);
@@ -960,7 +988,6 @@ function drawAerialLayer(ctx, W, H) {
       const [brX, brY] = latLonToEnu(brLat, brLon);
       const [sx0, sy0] = worldToScreen(tlX, tlY);
       const [sx1, sy1] = worldToScreen(brX, brY);
-      // Slight +0.5px overlap eliminates sub-pixel tile seams
       ctx.drawImage(entry.img, sx0, sy0, (sx1 - sx0) + 0.6, (sy1 - sy0) + 0.6);
     }
   }
@@ -1120,19 +1147,20 @@ function drawMap() {
   ctx.lineWidth = 1;
   ctx.font = "10.5px Consolas, monospace";
 
-  const gridAlpha = state.showAerial && state.aerialOpacity > 0.2 ? 0.24 : 0.16;
+  const hasBg = state.basemap !== "none" && state.aerialOpacity > 0.15;
+  const gridAlpha = hasBg ? 0.24 : 0.16;
   for (let gx = Math.floor(wxMin / gridStep) * gridStep; gx <= wxMax; gx += gridStep) {
     const [sx] = worldToScreen(gx, 0);
     ctx.strokeStyle = gx === 0 ? "rgba(180,200,245,0.42)" : `rgba(170,190,235,${gridAlpha})`;
     ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); ctx.stroke();
-    ctx.fillStyle = state.showAerial ? "#c4d0ea" : "#5f6a86";
+    ctx.fillStyle = hasBg ? "#dce6fa" : "#5f6a86";
     ctx.fillText(`${gx}m`, sx + 3, H - 6);
   }
   for (let gy = Math.floor(wyMin / gridStep) * gridStep; gy <= wyMax; gy += gridStep) {
     const [, sy] = worldToScreen(0, gy);
     ctx.strokeStyle = gy === 0 ? "rgba(180,200,245,0.42)" : `rgba(170,190,235,${gridAlpha})`;
     ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(W, sy); ctx.stroke();
-    ctx.fillStyle = state.showAerial ? "#c4d0ea" : "#5f6a86";
+    ctx.fillStyle = hasBg ? "#dce6fa" : "#5f6a86";
     ctx.fillText(`${gy}m`, 6, sy - 4);
   }
 
@@ -1177,6 +1205,11 @@ function drawMap() {
         if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       });
       ctx.closePath();
+      if (hasBg && !dimmed) {
+        ctx.strokeStyle = "rgba(10, 12, 18, 0.78)";
+        ctx.lineWidth = isPhoton ? 5.2 : 4.5;
+        ctx.stroke();
+      }
       ctx.strokeStyle = dimmed ? "rgba(140, 152, 178, 0.48)" : (isPhoton ? "#ffd22d" : "#5ee378");
       ctx.lineWidth = dimmed ? 4.5 : (isPhoton ? 2.8 : 2.3);
       ctx.stroke();
@@ -1451,20 +1484,27 @@ document.getElementById("modeCurv").addEventListener("click", () => {
   document.getElementById("modeTrack").classList.remove("active");
   updateColorbar(); drawMap();
 });
-document.getElementById("toggleAerial").addEventListener("click", (e) => {
-  state.showAerial = !state.showAerial;
-  e.target.classList.toggle("active", state.showAerial);
-  document.getElementById("mapAttr").style.display = state.showAerial ? "block" : "none";
+document.getElementById("basemapSelect").addEventListener("change", (e) => {
+  state.basemap = e.target.value;
+  const attrEl = document.getElementById("mapAttr");
+  if (state.basemap === "none") {
+    attrEl.style.display = "none";
+  } else {
+    attrEl.style.display = "block";
+    attrEl.textContent = BASEMAP_ATTR[state.basemap] || "";
+  }
   drawMap();
 });
 document.getElementById("aerialOpacity").addEventListener("input", (e) => {
   const val = parseInt(e.target.value, 10);
   state.aerialOpacity = val / 100;
   document.getElementById("aerialOpacityVal").textContent = `${val}%`;
-  if (!state.showAerial && val > 0) {
-    state.showAerial = true;
-    document.getElementById("toggleAerial").classList.add("active");
-    document.getElementById("mapAttr").style.display = "block";
+  if (state.basemap === "none" && val > 0) {
+    state.basemap = "ocpa2025";
+    document.getElementById("basemapSelect").value = "ocpa2025";
+    const attrEl = document.getElementById("mapAttr");
+    attrEl.style.display = "block";
+    attrEl.textContent = BASEMAP_ATTR.ocpa2025;
   }
   drawMap();
 });
